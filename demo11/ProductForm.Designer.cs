@@ -31,6 +31,7 @@
             panel1 = new Panel();
             label1 = new Label();
             label2 = new Label();
+            label3 = new Label();
             SuspendLayout();
             // 
             // panel1
@@ -59,14 +60,25 @@
             label2.Font = new Font("Calibri", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label2.Location = new Point(84, 10);
             label2.Name = "label2";
-            label2.Size = new Size(42, 14);
+            label2.Size = new Size(0, 14);
             label2.TabIndex = 2;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(724, 6);
+            label3.Name = "label3";
+            label3.Size = new Size(53, 15);
+            label3.TabIndex = 3;
+            label3.Text = "Корзина";
+            //label3.Click += label3_Click;
             // 
             // ProductForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 381);
+            Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(panel1);
@@ -82,5 +94,6 @@
         private Panel panel1;
         private Label label1;
         private Label label2;
+        private Label label3;
     }
 }

@@ -144,6 +144,7 @@
             Controls.Add(label1);
             Name = "ProductControl";
             Size = new Size(770, 162);
+            DoubleClick += ProductControl_DoubleClick;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

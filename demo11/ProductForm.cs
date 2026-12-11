@@ -37,6 +37,11 @@ namespace demo11
                 y += pc.Height;
             }
         }
+        public void UpdateCart()
+        {
+            if (order.Count != 0) label3.Visible = true;
+            else label3.Visible = false;
+        }
         private void ProductForm_Activated(object sender, EventArgs e)
         {
             if (loginUser != null)

@@ -26,6 +26,16 @@ namespace demo11
                 label4.Text ="Производитель: " + product.Manufacture;
                 label5.Text= "Поставщик: " + product.Manufacture;
                 label6.Text = "Цена: " + product.Price.ToString();
+                if (product.Quantity == 0)
+                {
+                    this.BackColor = Color.LightBlue;
+                }
+
+                if (product.Sale > 12)
+                {
+                    this.BackColor = Color.FromArgb(255,0xf4,0xa4,0x60);
+                }
+
                 if (product.Sale != 0)
                 {
                     label6.ForeColor = Color.Red;
@@ -45,6 +55,14 @@ namespace demo11
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+        private void ProductControl_DoubleClick(object sender, EventArgs e)
+        {
+            if (ProductForm.loginUser != null)
+            {
+                FormOrder formOrder = new FormOrder(product);
+                formOrder.ShowDialog();
             }
         }
     }
