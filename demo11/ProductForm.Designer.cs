@@ -87,17 +87,19 @@
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(102, 22);
             comboBox1.TabIndex = 6;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // comboBox2
             // 
             comboBox2.Font = new Font("Calibri", 9F);
             comboBox2.FormattingEnabled = true;
-            comboBox2.Items.AddRange(new object[] { "Все категории", "Женская обувь", "Мужская обувь", "Детская обувь" });
+            comboBox2.Items.AddRange(new object[] { "Все категории", "Защита лица, глаз, головы", "Стеновые и фасадные материалы", "Общестроительные материалы", "Ручные инструменты", "Сухие строительные смеси и гидроизоляция" });
             comboBox2.Location = new Point(368, 23);
             comboBox2.Margin = new Padding(2);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(113, 22);
             comboBox2.TabIndex = 8;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // textBox1
             // 
@@ -108,6 +110,7 @@
             textBox1.PlaceholderText = "Поиск товара";
             textBox1.Size = new Size(193, 22);
             textBox1.TabIndex = 9;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // ProductForm
             // 

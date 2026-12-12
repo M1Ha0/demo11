@@ -24,6 +24,10 @@ namespace demo11
                 products = db.Products.ToList();
                 UpdateForm(products);
             }
+            label3.Visible = false;
+            comboBox1.Visible = false;
+            comboBox2.Visible = false;
+            textBox1.Visible = false;
         }
         private void UpdateForm(List<Product> list)
         {
@@ -48,6 +52,10 @@ namespace demo11
             {
                 label1.Visible = false;
                 label2.Text = loginUser.Fio;
+                comboBox1.Visible = true;
+                comboBox2.Visible = true;
+                comboBox2.SelectedIndex = 0;
+                textBox1.Visible = true;
             }
         }
 
@@ -83,18 +91,26 @@ namespace demo11
             switch (comboBox2.SelectedIndex)
             {
                 case 1:
-                    List<Product> order1 = products.Where(p => p.Category == "").ToList();
+                    List<Product> order1 = products.Where(p => p.Category == "Защита лица, глаз, головы").ToList();
                     UpdateForm(order1);
                     break;
 
                 case 2:
-                    List<Product> order2 = products.Where(p => p.Category == "").ToList();
+                    List<Product> order2 = products.Where(p => p.Category == "Стеновые и фасадные материалы").ToList();
                     UpdateForm(order2);
                     break;
 
                 case 3:
-                    List<Product> order3 = products.Where(p => p.Category == "").ToList();
+                    List<Product> order3 = products.Where(p => p.Category == "Общестроительные материалы").ToList();
                     UpdateForm(order3);
+                    break;
+                case 4:
+                    List<Product> order4 = products.Where(p => p.Category == "Ручной инструмент").ToList();
+                    UpdateForm(order4);
+                    break;
+                case 5:
+                    List<Product> order5 = products.Where(p => p.Category == "Сухие строительные смеси и гидроизоляция").ToList();
+                    UpdateForm(order5);
                     break;
                 default:
                     UpdateForm(products);

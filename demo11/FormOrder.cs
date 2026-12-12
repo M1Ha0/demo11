@@ -40,7 +40,7 @@ namespace demo11
             order.Datedelever = DateOnly.FromDateTime(dateTimePicker1.Value.Date);
             order.Login = ProductForm.loginUser.Login;
             order.Quantity = int.Parse(textBox1.Text);
-            order.Idadres = int.Parse(comboBox1.SelectedItem!.ToString()!);
+            order.Idadres = (int)comboBox1.SelectedValue;
             order.Articl = _product.Articl;
             using (Demo1Context db = new Demo1Context())
             {
