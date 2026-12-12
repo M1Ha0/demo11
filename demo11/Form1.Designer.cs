@@ -34,14 +34,16 @@
             // 
             // textBoxLogin
             // 
-            textBoxLogin.Location = new Point(68, 88);
+            textBoxLogin.Font = new Font("Calibri", 9F);
+            textBoxLogin.Location = new Point(70, 135);
             textBoxLogin.Name = "textBoxLogin";
-            textBoxLogin.Size = new Size(195, 23);
+            textBoxLogin.Size = new Size(195, 22);
             textBoxLogin.TabIndex = 0;
             // 
             // buttonLogin
             // 
-            buttonLogin.Location = new Point(124, 161);
+            buttonLogin.Font = new Font("Calibri", 9F);
+            buttonLogin.Location = new Point(128, 208);
             buttonLogin.Name = "buttonLogin";
             buttonLogin.Size = new Size(75, 23);
             buttonLogin.TabIndex = 1;

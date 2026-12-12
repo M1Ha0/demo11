@@ -58,10 +58,63 @@ namespace demo11
             this.Hide();
         }
 
-        //private void label3_Click(object sender, EventArgs e)
-        //{
-        //    ShoppingСartForm shoppingСartForm = new ShoppingСartForm();
-        //    shoppingСartForm.Show();
-        //}
+        private void label3_Click(object sender, EventArgs e)
+        {
+            ShoppingСartForm shoppingСartForm = new ShoppingСartForm();
+            shoppingСartForm.Show();
+        }
+        //сортировка по возрастанию и убыванию
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBox1.SelectedItem!.ToString() == "Возр.")
+            {
+                List<Product> productsByPrice = products.OrderBy(p => p.Price).ToList();
+                UpdateForm(productsByPrice);
+            }
+            else
+            {
+                List<Product> productsByPriceDesc = products.OrderByDescending(p => p.Price).ToList();
+                UpdateForm(productsByPriceDesc);
+            }
+        }
+        //фильтр по категории
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (comboBox2.SelectedIndex)
+            {
+                case 1:
+                    List<Product> order1 = products.Where(p => p.Category == "").ToList();
+                    UpdateForm(order1);
+                    break;
+
+                case 2:
+                    List<Product> order2 = products.Where(p => p.Category == "").ToList();
+                    UpdateForm(order2);
+                    break;
+
+                case 3:
+                    List<Product> order3 = products.Where(p => p.Category == "").ToList();
+                    UpdateForm(order3);
+                    break;
+                default:
+                    UpdateForm(products);
+                    break;
+            }
+        }
+        //поиск
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            if (textBox1.Text.Length != 0)
+            {
+                List<Product> list = products.Where(p => 
+                        p.Productname.Contains(textBox1.Text) ||
+                        p.Decription.Contains(textBox1.Text) ||
+                        p.Manufacture.Contains(textBox1.Text) ||
+                        p.Category.Contains(textBox1.Text) ||
+                        p.Articl.Contains(textBox1.Text)).ToList();
+                UpdateForm(list);
+            }
+            else UpdateForm(products);
+        }
     }
 }

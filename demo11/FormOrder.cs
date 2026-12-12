@@ -16,20 +16,26 @@ namespace demo11
         {
             InitializeComponent();
             _product = product;
-            label1.Text = product.Productname;
-            label2.Text = product.Manufacture;
+            label1.Text = product.Category + " | " + product.Productname;
+            label2.Text = "Производитель: " + product.Manufacture;
+            label4.Text = "Поставщик: " + product.Manufacture;
             label3.Text = product.Decription;
             label5.Text = product.Price.ToString();
-            label6.Text = product.Category;
             label7.Text = product.Quantity.ToString() + " " + product.Unit;
             if (product.Img != "")
                 pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + product.Img);
-            comboBox1.Items.AddRange(1);
+            using (Demo1Context db = new Demo1Context())
+            {
+                comboBox1.DataSource = db.Addres.ToList();
+                comboBox1.DisplayMember = nameof(Addre.Ardes);
+                comboBox1.ValueMember = nameof(Addre.Idardes);
+            }
 
         }
-        private async Task button1_Click(object sender, EventArgs e)
+
+        private void button1_Click(object sender, EventArgs e)
         {
-            Order order=new Order();
+            Order order = new Order();
             order.Dateorder = DateOnly.FromDateTime(DateTime.Now);
             order.Datedelever = DateOnly.FromDateTime(dateTimePicker1.Value.Date);
             order.Login = ProductForm.loginUser.Login;
@@ -48,13 +54,13 @@ namespace demo11
             }
             using (Demo1Context db = new Demo1Context())
             {
-                List<Order> orders=db.Orders.ToList();
+                List<Order> orders = db.Orders.ToList();
                 int max = 0;
                 foreach (var item in orders)
                 {
-                    if(item.Number>max) max= item.Number;
+                    if (item.Number > max) max = item.Number;
                 }
-                order.Number= max+1;
+                order.Number = max + 1;
             }
             order.Status = "Новый";
             ProductForm.order.Add(order);
